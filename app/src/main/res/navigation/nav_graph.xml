@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.designercatalog.HomeFragment"
+        android:label="Головна"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_catalog"
+            app:destination="@id/catalogFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/catalogFragment"
+        android:name="com.example.designercatalog.CatalogFragment"
+        android:label="Каталог"
+        tools:layout="@layout/fragment_catalog">
+        <action
+            android:id="@+id/action_catalog_to_detail"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.example.designercatalog.DetailFragment"
+        android:label="Деталі"
+        tools:layout="@layout/fragment_detail">
+        <argument
+            android:name="styleId"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/favoritesFragment"
+        android:name="com.example.designercatalog.FavoritesFragment"
+        android:label="Збережене"
+        tools:layout="@layout/fragment_favorites">
+        <action
+            android:id="@+id/action_global_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/constructorFragment"
+        android:name="com.example.designercatalog.ConstructorFragment"
+        android:label="Мої Дизайни"
+        tools:layout="@layout/fragment_constructor">
+        <action
+            android:id="@+id/action_constructor_to_create"
+            app:destination="@id/createDesignFragment" />
+        <action
+            android:id="@+id/action_global_detailFragment"
+            app:destination="@id/detailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createDesignFragment"
+        android:name="com.example.designercatalog.CreateDesignFragment"
+        android:label="Створити"
+        tools:layout="@layout/fragment_create_design"/>
+
+</navigation>
